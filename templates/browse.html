@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Browse Events{% endblock %}
+
+{% block content %}
+    <h1>Browse Events</h1>
+
+
+    <form method="GET" action="{{ url_for('browse') }}">
+        <label>Category:
+            <select name="category">
+                <option value="" {% if selected_category == '' %}selected{% endif %}>All</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>
+                        {{ cat.label }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>Status:
+            <select name="status">
+                <option value="open" {% if selected_status == 'open' %}selected{% endif %}>Open</option>
+                <option value="closed" {% if selected_status == 'closed' %}selected{% endif %}>Closed</option>
+                <option value="all" {% if selected_status == 'all' %}selected{% endif %}>All</option>
+            </select>
+        </label>
+
+        <label>Days:
+            <input type="number" name="days" value="{{ selected_days }}" min="1" max="365">
+        </label>
+
+        <button type="submit">Filter</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if events %}
+        <table>
+            <tr>
+                <th>Title</th><th>Category</th><th>Status</th>
+                <th>Date</th><th>Coordinates</th>
+            </tr>
+            {% for e in events %}
+            <tr>
+                <td><a href="{{ url_for('event_detail', eonet_id=e.eonet_id) }}">{{ e.title }}</a></td>
+                <td>{{ e.category }}</td>
+                <td>{{ e.status }}</td>
+                <td>{{ e.event_date or '—' }}</td>
+                <td>{{ e.latitude }}, {{ e.longitude }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% elif not error %}
+        <p>No events found for these filters.</p>
+    {% endif %}
+{% endblock %}

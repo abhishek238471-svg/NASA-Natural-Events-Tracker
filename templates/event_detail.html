@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{% if event %}{{ event.title }}{% else %}Event{% endif %}{% endblock %}
+
+{% block content %}
+    {% if error %}
+        <p class="error">{{ error }}</p>
+        <a href="{{ url_for('browse') }}">← Back to Browse Events</a>
+    {% else %}
+        <h1>{{ event.title }}</h1>
+        <ul>
+            <li><strong>Category:</strong> {{ event.category }}</li>
+            <li><strong>Status:</strong> {{ event.status }}</li>
+            <li><strong>Date:</strong> {{ event.event_date or '—' }}</li>
+            <li><strong>Latitude:</strong> {{ event.latitude }}</li>
+            <li><strong>Longitude:</strong> {{ event.longitude }}</li>
+            {% if event.magnitude %}
+                <li><strong>Magnitude:</strong> {{ event.magnitude }} {{ event.mag_unit }}</li>
+            {% endif %}
+            {% if event.source_url %}
+                <li><strong>Source:</strong> <a href="{{ event.source_url }}">{{ event.source_url }}</a></li>
+            {% endif %}
+        </ul>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,69 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    color: #222;
+}
+
+nav {
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #333;
+}
+
+nav a {
+    margin-right: 1.5rem;
+    text-decoration: none;
+    color: #0b5394;
+    font-weight: bold;
+}
+
+.flash {
+    background: #d9edf7;
+    border: 1px solid #31708f;
+    color: #31708f;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.error {
+    background: #f2dede;
+    border: 1px solid #a94442;
+    color: #a94442;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 0.5rem;
+    text-align: left;
+}
+
+th {
+    background: #f4f4f4;
+}
+
+.badge {
+    background: #5cb85c;
+    color: white;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.85rem;
+}
+
+form {
+    margin: 0.5rem 0;
+}
+
+button {
+    cursor: pointer;
+}
